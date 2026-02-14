@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Thing 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* Body & background */
+body{
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(-45deg,#33001f,#660033,#4d0026,#800040);
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease infinite;
+    color:white;
+    overflow-x:hidden;
+    overflow-y:auto;  
+}
+
+/* Animated gradient */
+@keyframes gradientFlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp 8s linear infinite;
+    opacity:0.7;
+}
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:0.7;}
+    to{transform:translateY(-110vh); opacity:0;}
+}
+
+/* Overlay */
+#overlay{
+    position:fixed;
+    inset:0;
+    backdrop-filter: blur(25px);
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+    transition: opacity 1.5s ease;
+}
+#overlay h1{
+    font-size:42px;
+    margin-bottom:40px;
+    text-shadow: 0 0 20px #ff9ccf, 0 0 40px #ff69a4;
+}
+#overlay button{
+    padding:20px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:35px;
+    background:white;
+    color:#33001f;
+    cursor:pointer;
+    transition:0.3s;
+}
+#overlay button:hover{transform:scale(1.15);}
+
+/* Layout */
+#letterContainer{
+    display:flex;
+    gap:30px;
+    max-width:1200px;
+    margin:0 auto;
+    padding:60px 40px;
+    position:relative;
+}
+
+/* Collages - now fixed on sides */
+.collage{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    position:fixed;
+    top:60px;
+}
+.collage.left{
+    left:20px;
+}
+.collage.right{
+    right:20px;
+}
+.collage img{
+    width:160px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    transition:0.3s;
+}
+.collage img:hover{
+    transform:scale(1.08) rotate(2deg);
+}
+
+/* Letter */
+.letter{
+    flex:1;
+    padding:20px 220px; /* give space for fixed collages */
+}
+
+/* Reveal animation */
+.letter p, .letter h1, .letter h2{
+    opacity:0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+    color:#ffd6f0;
+    text-shadow:0 0 6px #fff,0 0 12px #ff99cc;
+    margin-bottom:20px;
+}
+.visible{
+    opacity:1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Button */
+button.letter-btn{
+    margin-left:20px;
+    padding:8px 22px;
+    border: 2px solid #ff69a4;
+    background: black;
+    color:#ff69a4;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:30px;
+    font-size:16px;
+    transition: 0.3s;
+    box-shadow: 0 0 8px #ff69a4;
+}
+button.letter-btn:hover{
+    transform: scale(1.15);
+    box-shadow: 0 0 20px #ff69a4;
+}
+
+.heading-container{
+    display:flex;
+    align-items:center;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Overlay -->
+<div id="overlay">
+    <h1>Open it Puchu~ 💌</h1>
+    <button onclick="openLetter()">Open</button>
+</div>
+
+<!-- Main content -->
+<div id="letterContainer">
+
+    <!-- Left collage (fixed) -->
+    <div class="collage left">
+        <img src="{% static 'images/pic1.jpg' %}">
+        <img src="{% static 'images/pic2.jpg' %}">
+    </div>
+
+    <!-- Letter -->
+    <div class="letter" id="letter">
+        <div class="heading-container">
+            <h1 class="para">My Love 🤍...</h1>
+        </div>
+        <p class="para">It’s crazy to think that everything we have started with just messages on a screen. No physical touch, no random bump-ins, no walking side by side. Just chats… voice notes… late-night's (ykyk💋💋)…</p>
+        <p class="para">and yet somehow, you became one of the most important parts of my life.</p>
+        <p class="para">We built something so real out of something so simple literally~ like imagine from game to relationship is CRAZY~</p>
+        <p class="para">From our random conversations, the games we played together, the silly arguments, the teasing, the clinginess, the “where tf r u?” and “what r u doin?” texts~ every little thing became my comfort making my brain occupied.</p>
+        <p class="para">Distance is strange n ik it makes hard. It keeps us apart physically, but somehow it made us emotionally closer even when I tried to get lil distance not to suffocate you and yet you didn't lose hope puchu damn strong woman ngl :3.</p>
+        <p class="para">I love how we cling to each other. I love how your voice changes when you’re soft like fr even people liked it. I love that even without seeing you, I feel you even thru pics tbh.</p>
+
+        <h1 class="para">Okay… But Seriously 🤍</h1>
+        <p class="para">Behind all the weird thoughts and all…</p>
+        <p class="para">I genuinely do care about you.</p>
+        <p class="para">Even what we built through messages and games means more to me than I joke about.</p>
+        <p class="para">If I ever get quiet or moody, it's never because I care less. I am just you know~ silent </p>
+        <p class="para">It's because I care deeply. Even when u had negative thoughts like before puchu..And yeah~ </p>
+        <p class="para">Thank you for all the moments you made, especially with being me and just yk controlling and adjusting with me and all.</p>
+
+        <h2 class="para">Happy Valentine’s Day Pranati🤍.<br> Ill be with you — even across the distance.</h2>
+    </div>
+
+    <!-- Right collage (fixed) -->
+    <div class="collage right">
+        <img src="{% static 'images/pic3.jpg' %}">
+        <img src="{% static 'images/pic4.jpg' %}">
+    </div>
+
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+    <source src="{% static 'audio/calm.mp3' %}" type="audio/mpeg">
+</audio>
+
+<script>
+let currentPara = 0;
+const paras = document.querySelectorAll('.letter .para');
+
+function revealPara(){
+    if(currentPara < paras.length){
+        paras[currentPara].classList.add('visible');
+        currentPara++;
+        setTimeout(revealPara, 500); // unfold every 0.5s
+    }
+}
+
+function openLetter(){
+    const overlay=document.getElementById("overlay");
+    overlay.style.opacity=0;
+    setTimeout(()=>{overlay.style.display="none";},1500);
+
+    const bg=document.getElementById("bgMusic");
+    bg.volume=0.4;
+    bg.play().catch(()=>{});
+
+    revealPara();
+    startHearts();
+}
+
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="🤍";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*15+15)+"px";
+        heart.style.animationDuration=(Math.random()*3+5)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),8000);
+    },800);
+}
+</script>
+
+</body>
+</html>

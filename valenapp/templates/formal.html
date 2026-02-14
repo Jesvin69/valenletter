@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified Clingy Energy 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Comic Neue', cursive;
+}
+
+body{
+    background:#ee8baf;
+    padding:20px;
+    text-align:center;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:rgb(249, 163, 210);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1, h2{
+    margin-bottom:20px;
+}
+
+p{
+    margin-bottom:15px;
+    line-height:1.6;
+}
+
+img{
+    width:180px;
+    margin:15px 0;
+    border-radius:15px;
+}
+
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+.fancy-btn {
+    position: relative;
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(45deg, #ff6ec4, #ff80bf, #ff66d4);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255,110,196,0.5);
+}
+
+/* Glow pulse on hover */
+.fancy-btn:hover {
+    animation: pulse 1s infinite;
+    box-shadow: 0 0 20px rgba(255,110,196,0.8), 0 0 40px rgba(255,110,196,0.5);
+    transform: scale(1.1);
+}
+
+/* Shimmer effect */
+.fancy-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+}
+
+.fancy-btn:hover::before {
+    top: -10%;
+    left: -10%;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1.05); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1.05); }
+}
+
+/* Small sparkle behind button */
+.fancy-btn::after {
+    content: '💖';
+    position: absolute;
+    font-size: 18px;
+    top: -10px;
+    right: 10px;
+    opacity: 0;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    50% { transform: translateY(-15px) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <label>*tap me if you ned sum mario bangers*</label>
+    <h1>Happy Valentine’s Day, You 🫵💖</h1>
+
+    <p>So basically… we started as just two people texting.</p>
+
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+    <p>Now look at us. Clingy. Obsessed. Sending voice notes like we’re in a podcast.{IK IK IT ALWAYS ONE WAYYYY~}</p>
+
+    <img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif">
+
+    <p>Even though we’re long distance, you still somehow live in my head rent free.</p>
+
+    <p>If I was mad yesterday… no you didn’t see that. That was a glitch. System error. Please ignore.</p>
+
+    <img src="https://media.giphy.com/media/QBd2kLB5qDmysEXre9/giphy.gif">
+
+    <p>But seriously… I love what we built. From games to random deep talks to “where are you” every 5 minutes.</p>
+
+    <p>I choose you. Even when I’m dramatic. Even when I’m quiet. Even when I act goofy.</p>
+
+    <p>Distance is temporary. My clinginess? Permanent.</p>
+
+    <h2>I’m yours. Unfortunately for you. 😌💘</h2>
+<br>
+    <button onclick="go()" class="fancy-btn">hmm?</button>
+</div>
+
+
+<audio id="bgAudio" loop>
+    <source src="{% static 'audio/mario.mp3' %}" type="audio/mpeg">
+</audio>
+
+<audio id="noti">
+    <source src="{% static 'audio/noti.mp3' %}" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating hearts animation
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,600);
+
+// Flag to check if audio started
+let audioStarted = false;
+
+// Play background audio on first user interaction
+document.body.addEventListener("click", function startAudioOnce(){
+    if(!audioStarted){
+        const bgAudio = document.getElementById("bgAudio");
+        bgAudio.volume = 0.5;
+        bgAudio.play().catch(e=>{
+            console.log("Audio play blocked:", e);
+        });
+        audioStarted = true;
+        // remove listener after first run
+        document.body.removeEventListener("click", startAudioOnce);
+    }
+});
+
+// Button click: play notification + go to /goofy/
+function go(){
+    const noti = document.getElementById("noti");
+    noti.volume = 1.0;
+    noti.play();
+
+    // Delay redirect slightly so notification can play
+    setTimeout(()=>{
+        window.location.href="/goofy/";
+    }, 300); // 300ms delay
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXTREME VALENTINE MODE 💀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            font-family:'Press Start 2P', cursive;
+            color:white;
+            overflow:hidden;
+            transition:opacity 0.8s ease;
+            position:relative;
+        }
+
+        /* Fullscreen background video */
+        #bgVideo{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            z-index:-2;
+        }
+
+        #overlayVideo{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.3);
+            z-index:-1;
+        }
+
+        .container{
+            background:black;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 30px yellow;
+            z-index:1;
+        }
+
+        h1{
+            font-size:24px;
+            margin-bottom:20px;
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake{
+            from{transform:rotate(-0.5deg);}
+            to{transform:rotate(0.5deg);}
+        }
+
+        button{
+            margin-top:20px;
+            padding:15px;
+            border:none;
+            background:lime;
+            font-family:'Press Start 2P', cursive;
+            cursor:pointer;
+        }
+
+        button:hover{
+            transform:scale(1.1);
+            background:red;
+            color:white;
+        }
+
+        .float{
+            position:absolute;
+            font-size:25px;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp{
+            from{transform:translateY(100vh);}
+            to{transform:translateY(-10vh);}
+        }
+
+        /* Click-to-start overlay */
+        #startOverlay{
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.6);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            font-size:28px;
+            cursor:pointer;
+            z-index:9999;
+            flex-direction:column;
+            text-align:center;
+            animation: fadeInOverlay 1.5s ease forwards;
+        }
+
+        #startOverlay h2{
+            font-size:3rem;
+            margin-bottom:20px;
+            text-shadow: 0 0 10px hotpink, 0 0 20px yellow;
+            animation: pulseGlow 1s infinite alternate;
+        }
+
+        #startOverlay p{
+            font-size:1.5rem;
+            text-shadow: 0 0 5px white, 0 0 10px cyan;
+        }
+
+        @keyframes pulseGlow{
+            from { text-shadow: 0 0 10px hotpink, 0 0 20px yellow; transform: scale(1); }
+            to { text-shadow: 0 0 20px hotpink, 0 0 40px yellow; transform: scale(1.05); }
+        }
+
+        @keyframes fadeInOverlay{
+            from {opacity:0;}
+            to {opacity:1;}
+        }
+
+        /* Small floating emojis in overlay */
+        #startOverlay::before{
+            content:"💀🔥💖🎺";
+            position:absolute;
+            top:20%;
+            left:10%;
+            font-size:2rem;
+            animation: floatOverlay 4s linear infinite;
+        }
+
+        @keyframes floatOverlay{
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video id="bgVideo" loop>
+    <source src="{% static 'videos/meme.mp4' %}" type="video/mp4">
+</video>
+<div id="overlayVideo"></div>
+
+<!-- Background Audio -->
+<audio id="bgAudio" loop>
+    <source src="{% static 'audio/memeaudio.mp3' %}" type="audio/mpeg">
+</audio>
+
+<!-- Airhorn -->
+<audio id="airhorn">
+    <source src="{% static 'audio/airhorn.mp3' %}" type="audio/mpeg">
+</audio>
+
+<!-- Click-to-start overlay -->
+<div id="startOverlay">
+    <h2>⚡ CLICK TO START 🔊 ⚡</h2>
+    <p>Experience <span style="color:rgb(0, 245, 33);">EXTREME MLG VALENTINE MODE</span></p>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <h1>⚠ EXTREME CLINGINESS DETECTED ⚠</h1>
+    <p>Are you ready to enter?</p>
+    <button onclick="go()">ENTER 360 NO SCOPE</button>
+</div>
+
+<script>
+const startOverlay = document.getElementById("startOverlay");
+const bgVideo = document.getElementById("bgVideo");
+const bgAudio = document.getElementById("bgAudio");
+
+// Click overlay to start video + audio
+startOverlay.addEventListener("click", () => {
+    bgVideo.muted = false;  // unmute video
+    bgVideo.play().catch(e => console.log("Video play blocked:", e));
+
+    bgAudio.volume = 0.7;
+    bgAudio.play().catch(e => console.log("Audio play blocked:", e));
+
+    startOverlay.style.display = "none"; // hide overlay
+});
+
+// Airhorn + redirection
+function go(){
+    const horn = document.getElementById("airhorn");
+    horn.volume = 1.0;
+    horn.play();
+
+    setTimeout(()=>{
+        document.body.style.opacity = "0";
+        setTimeout(()=>{
+            window.location.href="/formal/";
+        },800);
+    },2000);
+}
+
+// Floating emojis
+function spawn(){
+    const e=document.createElement("div");
+    e.classList.add("float");
+    e.innerHTML=["💀","🔥","💖","🎺"][Math.floor(Math.random()*4)];
+    e.style.left=Math.random()*100+"vw";
+    document.body.appendChild(e);
+    setTimeout(()=>{e.remove();},4000);
+}
+setInterval(spawn,300);
+
+</script>
+</body>
+</html>

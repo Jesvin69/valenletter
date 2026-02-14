@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Analysis...</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+<audio id="bgMusic" loop>
+    <source src="{% static 'audio/wait.mp3' %}" type="audio/mpeg">
+</audio>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #0ff;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            transition: 1s ease;
+        }
+
+        /* INTRO SCREEN */
+        .intro {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+        }
+
+        .scan {
+            font-size: 22px;
+            margin-bottom: 20px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .progress-bar {
+            width: 250px;
+            height: 10px;
+            border: 1px solid cyan;
+            margin-top: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: cyan;
+            transition: width 5s linear;
+        }
+
+        /* MAIN SECTION */
+        .main {
+            display: none;
+            height: 100vh;
+            display: flex;
+            transition: 1s ease;
+        }
+
+        .section {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .section h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 15px;
+        }
+
+        /* glitch effect */
+        .glitch {
+            position: relative;
+            color: white;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            width: 100%;
+        }
+
+        .glitch::before {
+            color: red;
+            animation: glitchTop 1s infinite;
+        }
+
+        .glitch::after {
+            color: blue;
+            animation: glitchBottom 1s infinite;
+        }
+
+        @keyframes glitchTop {
+            0% {
+                clip-path: inset(0 0 90% 0);
+            }
+
+            50% {
+                clip-path: inset(0 0 10% 0);
+            }
+
+            100% {
+                clip-path: inset(0 0 90% 0);
+            }
+        }
+
+        @keyframes glitchBottom {
+            0% {
+                clip-path: inset(90% 0 0 0);
+            }
+
+            50% {
+                clip-path: inset(10% 0 0 0);
+            }
+
+            100% {
+                clip-path: inset(90% 0 0 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INTRO -->
+    <div class="intro">
+        <div class="scan">Scanning Relationship Status...</div>
+        <div class="progress-bar">
+            <div class="progress" id="bar"></div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="main">
+        <div class="section" style="background:#111;">
+            <h1 class="glitch" data-text="DELULU MODE ACTIVATED">DELULU MODE ACTIVATED</h1>
+            <p>System detected: Extreme clinginess.</p>
+        </div>
+        <div class="section" style="background:#1a1a1a;">
+            <h1>Stage 1: It started with “Heyloo” on discord</h1>
+            <p>Harmless. Innocent. No emotional damage yet.</p>
+        </div>
+        <div class="section" style="background:#222;">
+            <h1>Stage 2: 24/7 Messaging</h1>
+            <p>Now we emotionally attached through WiFi connection saying u pfp looks like window.</p>
+        </div>
+        <div class="section" style="background:#2a2a2a;">
+            <h1>Stage 3: Yesterday’s Drama</h1>
+            <h2>Final Scan Result</h2>
+            <p>Yesterday’s Drama</p>
+            <p>Minor overreaction detected. Apology pending...</p>
+            <p>Conclusion: Feelings confirmed.</p>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bgmusic" src="/static/audio/bgmusic.mp3" loop></audio>
+
+    <script>
+        let musicStarted = false;
+
+function startMusic(){
+    if(!musicStarted){
+        const bg = document.getElementById("bgMusic");
+        bg.volume = 0.5;
+        const p = bg.play();
+        if(p !== undefined){
+            p.then(()=>console.log("BGM started"))
+             .catch(e=>console.log("BGM blocked", e));
+        }
+        musicStarted = true;
+
+        // Show popup system alert
+        const popup = document.getElementById("popup");
+        popup.style.opacity = 1;
+        setTimeout(()=>popup.style.opacity = 0, 4000);
+    }
+}
+
+// Play BGM on first click anywhere
+document.body.addEventListener('click', startMusic);
+document.body.addEventListener('touchstart', startMusic);
+
+        window.onload = function () {
+            const bar = document.getElementById("bar");
+            const intro = document.querySelector(".intro");
+            const main = document.getElementById("main");
+            const bgmusic = document.getElementById("bgmusic");
+
+            // ALERT popup first
+            alert("ALERT: You gotta relation checkup! TAP OK 3 TIMESS " );
+
+            // play music after user clicks OK
+            bgmusic.play();
+
+            // animate progress bar
+            setTimeout(() => {
+                bar.style.width = "100%";
+            }, 100);
+
+            // show main after scan
+            setTimeout(() => {
+                intro.style.display = "none";
+                main.style.display = "flex";
+                autoSlide();
+            }, 5000);
+        };
+
+        function autoSlide() {
+            const main = document.getElementById("main");
+            let index = 0;
+            const slideInterval = setInterval(() => {
+                index++;
+                main.style.transform = "translateX(-" + (index * 100) + "vw)";
+                main.style.transition = "1s ease";
+                if (index >= 3) {
+                    clearInterval(slideInterval);
+                    setTimeout(() => {
+                        document.body.style.opacity = "0";
+                        setTimeout(() => {
+                            window.location.href = "/message/";
+                        }, 5000);
+                    }, 10000);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
